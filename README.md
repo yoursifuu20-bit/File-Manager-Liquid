@@ -11,7 +11,7 @@
 - **App Name:** `Z Archive IOS`
 - **Package Name:** `com.zarchive.ios`
 - **Repository:** `File-Manager-Liquid`
-- **Min / Target SDK:** `23` (Android 6.0) / `35` (Android 15)
+- **Min / Target SDK:** `24` (Android 7.0) / `35` (Android 15)
 - **Language:** Kotlin + XML Views + Material 3
 
 ---
