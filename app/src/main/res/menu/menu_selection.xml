@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/sel_copy" android:title="@string/menu_copy" app:showAsAction="never" />
+    <item android:id="@+id/sel_cut" android:title="@string/menu_cut" app:showAsAction="never" />
+    <item android:id="@+id/sel_compress" android:title="@string/menu_compress" app:showAsAction="never" />
+    <item android:id="@+id/sel_extract" android:title="@string/menu_extract_to" app:showAsAction="never" />
+    <item android:id="@+id/sel_delete" android:title="@string/menu_delete" app:showAsAction="never" />
+    <item android:id="@+id/sel_all" android:title="@string/menu_select_all" app:showAsAction="never" />
+    <item android:id="@+id/sel_invert" android:title="@string/menu_invert_select" app:showAsAction="never" />
+    <item android:id="@+id/sel_clear" android:title="@string/menu_clear_select" app:showAsAction="never" />
+</menu>

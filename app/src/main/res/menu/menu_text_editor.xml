@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/ed_save" android:title="@string/menu_save" app:showAsAction="always" />
+    <item android:id="@+id/ed_search" android:icon="@drawable/ic_search" android:title="@string/menu_search" app:showAsAction="ifRoom" />
+    <item android:id="@+id/ed_wrap" android:title="@string/menu_word_wrap" android:checkable="true" app:showAsAction="never" />
+    <item android:id="@+id/ed_lines" android:title="@string/menu_line_numbers" android:checkable="true" android:checked="true" app:showAsAction="never" />
+    <item android:id="@+id/ed_charset" android:title="@string/menu_charset" app:showAsAction="never" />
+</menu>

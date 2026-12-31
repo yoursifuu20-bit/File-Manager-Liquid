@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="z_accent">#5FA80C</color>
+    <color name="z_accent_dark">#3D7505</color>
+    <color name="ios_blue">#0A84FF</color>
+    <color name="folder_amber">#FFA726</color>
+    <color name="bg_base">#EDF1F5</color>
+    <color name="bg_surface">#E3E9F0</color>
+    <color name="text_primary">#181C22</color>
+    <color name="text_secondary">#66181C22</color>
+    <color name="glass_base_rgb">#FFFFFF</color>
+    <color name="glass_rim_rgb">#FFFFFF</color>
+    <color name="ic_launcher_bg">#0B0D12</color>
+    <color name="status_bar_tint">#00000000</color>
+</resources>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="lg_preset_entries">
+        <item>iOS Liquid (Default)</item>
+        <item>Ultra Glass</item>
+        <item>Minimal Smooth</item>
+        <item>Battery Saver (Static)</item>
+    </string-array>
+    <string-array name="lg_preset_values">
+        <item>ios_liquid</item>
+        <item>ultra_glass</item>
+        <item>minimal</item>
+        <item>battery_saver</item>
+    </string-array>
+
+    <string-array name="lg_bar_style_entries">
+        <item>Edge-to-Edge Glass (Classic ZArchiver)</item>
+        <item>Floating Glass Pill</item>
+    </string-array>
+    <string-array name="lg_bar_style_values">
+        <item>edge_glass</item>
+        <item>floating_pill</item>
+    </string-array>
+
+    <string-array name="lg_scroll_anim_entries">
+        <item>Spring Cascade</item>
+        <item>Slide Up</item>
+        <item>Scale In</item>
+        <item>Fade</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="lg_scroll_anim_values">
+        <item>spring</item>
+        <item>slide</item>
+        <item>scale</item>
+        <item>fade</item>
+        <item>off</item>
+    </string-array>
+
+    <string-array name="lg_click_anim_entries">
+        <item>Liquid Press + Ripple</item>
+        <item>Press Scale</item>
+        <item>Glow Bounce</item>
+        <item>Ripple Only</item>
+    </string-array>
+    <string-array name="lg_click_anim_values">
+        <item>both</item>
+        <item>press</item>
+        <item>glow</item>
+        <item>ripple</item>
+    </string-array>
+
+    <string-array name="back_action_entries">
+        <item>Parent folder, then exit</item>
+        <item>Parent folder, double-back to exit</item>
+        <item>Exit immediately</item>
+    </string-array>
+    <string-array name="back_action_values">
+        <item>parent_then_exit</item>
+        <item>parent_double_exit</item>
+        <item>exit</item>
+    </string-array>
+
+    <string-array name="theme_entries">
+        <item>Dark</item>
+        <item>AMOLED Black</item>
+        <item>Light</item>
+        <item>Follow System</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>dark</item>
+        <item>amoled</item>
+        <item>light</item>
+        <item>system</item>
+    </string-array>
+
+    <string-array name="accent_entries">
+        <item>ZArchiver Green</item>
+        <item>iOS Blue</item>
+        <item>Emerald</item>
+        <item>Indigo</item>
+        <item>Orange</item>
+        <item>Teal</item>
+    </string-array>
+    <string-array name="accent_values">
+        <item>zgreen</item>
+        <item>ios_blue</item>
+        <item>emerald</item>
+        <item>indigo</item>
+        <item>orange</item>
+        <item>teal</item>
+    </string-array>
+
+    <string-array name="sort_entries">
+        <item>Name</item>
+        <item>Date</item>
+        <item>Size</item>
+        <item>Type</item>
+    </string-array>
+    <string-array name="sort_values">
+        <item>name</item>
+        <item>date</item>
+        <item>size</item>
+        <item>type</item>
+    </string-array>
+
+    <string-array name="view_mode_entries">
+        <item>Detailed</item>
+        <item>Compact</item>
+        <item>Grid</item>
+    </string-array>
+    <string-array name="view_mode_values">
+        <item>detail</item>
+        <item>compact</item>
+        <item>grid</item>
+    </string-array>
+
+    <string-array name="level_entries">
+        <item>No compression (Store)</item>
+        <item>Fastest (1)</item>
+        <item>Fast (3)</item>
+        <item>Normal (5)</item>
+        <item>Maximum (7)</item>
+        <item>Ultra (9)</item>
+    </string-array>
+    <string-array name="level_values">
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>7</item>
+        <item>9</item>
+    </string-array>
+
+    <string-array name="archive_format_entries">
+        <item>ZIP</item>
+        <item>TAR</item>
+        <item>TAR.GZ</item>
+        <item>TAR.BZ2</item>
+        <item>TAR.XZ</item>
+        <item>TAR.ZST</item>
+        <item>7Z</item>
+    </string-array>
+    <string-array name="archive_format_values">
+        <item>zip</item>
+        <item>tar</item>
+        <item>tar.gz</item>
+        <item>tar.bz2</item>
+        <item>tar.xz</item>
+        <item>tar.zst</item>
+        <item>7z</item>
+    </string-array>
+
+    <string-array name="charset_entries">
+        <item>UTF-8</item>
+        <item>UTF-16LE</item>
+        <item>UTF-16BE</item>
+        <item>ISO-8859-1</item>
+        <item>ISO-8859-5</item>
+        <item>KOI8-R</item>
+        <item>windows-1251</item>
+        <item>windows-1252</item>
+    </string-array>
+
+    <string-array name="root_type_entries">
+        <item>None (Standard / SAF)</item>
+        <item>Shizuku</item>
+        <item>Root (su)</item>
+    </string-array>
+    <string-array name="root_type_values">
+        <item>none</item>
+        <item>shizuku</item>
+        <item>root</item>
+    </string-array>
+</resources>

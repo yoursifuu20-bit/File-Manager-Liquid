@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference
+        android:key="sortType"
+        android:title="Sort files by"
+        android:summary="%s"
+        android:defaultValue="name"
+        android:entries="@array/sort_entries"
+        android:entryValues="@array/sort_values" />
+    <SwitchPreferenceCompat
+        android:key="sortDesc"
+        android:title="Sort descending"
+        android:defaultValue="false" />
+    <ListPreference
+        android:key="viewMode"
+        android:title="View mode"
+        android:summary="%s"
+        android:defaultValue="detail"
+        android:entries="@array/view_mode_entries"
+        android:entryValues="@array/view_mode_values" />
+    <SwitchPreferenceCompat
+        android:key="showHidden"
+        android:title="Show hidden files"
+        android:summary="Show files and folders starting with '.'"
+        android:defaultValue="false" />
+    <SwitchPreferenceCompat
+        android:key="showUpItem"
+        android:title="Show '..' item"
+        android:defaultValue="true" />
+    <SwitchPreferenceCompat
+        android:key="showSize"
+        android:title="Show file size"
+        android:defaultValue="true" />
+    <SwitchPreferenceCompat
+        android:key="showDate"
+        android:title="Show modification date"
+        android:defaultValue="true" />
+    <SwitchPreferenceCompat
+        android:key="showThumbnails"
+        android:title="Show thumbnails"
+        android:defaultValue="true" />
+</PreferenceScreen>

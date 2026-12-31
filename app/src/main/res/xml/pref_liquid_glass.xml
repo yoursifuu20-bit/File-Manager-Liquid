@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/lg_cat_presets">
+        <ListPreference
+            android:key="lgPreset"
+            android:title="@string/lg_preset"
+            android:summary="%s"
+            android:defaultValue="ios_liquid"
+            android:entries="@array/lg_preset_entries"
+            android:entryValues="@array/lg_preset_values" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/lg_cat_glass">
+        <SwitchPreferenceCompat
+            android:key="lgEnabled"
+            android:title="@string/lg_enabled"
+            android:summary="@string/lg_enabled_summary"
+            android:defaultValue="true" />
+        <SeekBarPreference
+            android:key="lgBlurRadius"
+            android:title="@string/lg_blur_radius"
+            android:summary="@string/lg_blur_radius_summary"
+            android:max="32"
+            android:defaultValue="18"
+            app:showSeekBarValue="true" />
+        <SeekBarPreference
+            android:key="lgOpacity"
+            android:title="@string/lg_opacity"
+            android:summary="@string/lg_opacity_summary"
+            android:max="90"
+            app:min="15"
+            android:defaultValue="42"
+            app:showSeekBarValue="true" />
+        <SeekBarPreference
+            android:key="lgRimAlpha"
+            android:title="@string/lg_rim_alpha"
+            android:summary="@string/lg_rim_alpha_summary"
+            android:max="90"
+            android:defaultValue="40"
+            app:showSeekBarValue="true" />
+        <SeekBarPreference
+            android:key="lgCornerRadius"
+            android:title="@string/lg_corner_radius"
+            android:summary="@string/lg_corner_radius_summary"
+            android:max="26"
+            app:min="4"
+            android:defaultValue="14"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/lg_cat_bar">
+        <ListPreference
+            android:key="lgBarStyle"
+            android:title="@string/lg_bar_style"
+            android:summary="%s"
+            android:defaultValue="edge_glass"
+            android:entries="@array/lg_bar_style_entries"
+            android:entryValues="@array/lg_bar_style_values" />
+        <SeekBarPreference
+            android:key="lgBarHeight"
+            android:title="@string/lg_bar_height"
+            android:max="72"
+            app:min="48"
+            android:defaultValue="56"
+            app:showSeekBarValue="true" />
+        <SwitchPreferenceCompat
+            android:key="lgBarAutoCollapse"
+            android:title="@string/lg_bar_auto_collapse"
+            android:summary="@string/lg_bar_auto_collapse_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="lgBarShimmer"
+            android:title="@string/lg_bar_shimmer"
+            android:summary="@string/lg_bar_shimmer_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/lg_cat_scroll_anim">
+        <ListPreference
+            android:key="lgScrollAnimStyle"
+            android:title="@string/lg_scroll_anim_style"
+            android:summary="%s"
+            android:defaultValue="spring"
+            android:entries="@array/lg_scroll_anim_entries"
+            android:entryValues="@array/lg_scroll_anim_values" />
+        <SwitchPreferenceCompat
+            android:key="lgOverscroll"
+            android:title="@string/lg_overscroll"
+            android:summary="@string/lg_overscroll_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/lg_cat_click_anim">
+        <ListPreference
+            android:key="lgClickAnimStyle"
+            android:title="@string/lg_click_anim_style"
+            android:summary="%s"
+            android:defaultValue="both"
+            android:entries="@array/lg_click_anim_entries"
+            android:entryValues="@array/lg_click_anim_values" />
+        <SeekBarPreference
+            android:key="lgAnimSpeed"
+            android:title="@string/lg_anim_speed"
+            android:summary="@string/lg_anim_speed_summary"
+            android:max="20"
+            app:min="5"
+            android:defaultValue="10"
+            app:showSeekBarValue="true" />
+        <SwitchPreferenceCompat
+            android:key="lgDialogAnim"
+            android:title="@string/lg_dialog_anim"
+            android:summary="@string/lg_dialog_anim_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="lgHaptics"
+            android:title="@string/lg_haptics"
+            android:summary="@string/lg_haptics_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

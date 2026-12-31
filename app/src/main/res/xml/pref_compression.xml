@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference
+        android:key="defaultZipLevel"
+        android:title="ZIP compression level"
+        android:summary="%s"
+        android:defaultValue="5"
+        android:entries="@array/level_entries"
+        android:entryValues="@array/level_values" />
+    <ListPreference
+        android:key="defaultArchiveFormat"
+        android:title="Default archive format"
+        android:summary="%s"
+        android:defaultValue="zip"
+        android:entries="@array/archive_format_entries"
+        android:entryValues="@array/archive_format_values" />
+    <ListPreference
+        android:key="defaultCharset"
+        android:title="Default character encoding"
+        android:summary="%s"
+        android:defaultValue="UTF-8"
+        android:entries="@array/charset_entries"
+        android:entryValues="@array/charset_entries" />
+</PreferenceScreen>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZArchiveIOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/z_accent</item>
+        <item name="colorPrimaryDark">@color/z_accent_dark</item>
+        <item name="colorSecondary">@color/ios_blue</item>
+        <item name="android:windowBackground">@drawable/bg_glass_canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <style name="Theme.ZArchiveIOS.Dialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="colorPrimary">@color/z_accent</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+    </style>
+
+    <style name="LiquidDialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/sheet_enter</item>
+        <item name="android:windowExitAnimation">@anim/sheet_exit</item>
+    </style>
+</resources>

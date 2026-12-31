@@ -1,0 +1,6 @@
+-keep class com.github.luben.zstd.** { *; }
+-keep class net.lingala.zip4j.** { *; }
+-keep class org.apache.commons.compress.** { *; }
+-keep class com.github.junrar.** { *; }
+-keep class rikka.shizuku.** { *; }
+-keep class moe.shizuku.** { *; }

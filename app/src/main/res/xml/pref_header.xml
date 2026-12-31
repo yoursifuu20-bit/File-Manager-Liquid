@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="pref_sec_liquid"
+        android:title="@string/pref_liquid_title"
+        android:summary="@string/pref_liquid_summary"
+        android:icon="@drawable/ic_sparkle" />
+
+    <Preference
+        android:key="pref_sec_general"
+        android:title="@string/pref_general"
+        android:summary="@string/pref_general_summary"
+        android:icon="@drawable/ic_settings" />
+
+    <Preference
+        android:key="pref_sec_interface"
+        android:title="@string/pref_interface"
+        android:summary="@string/pref_interface_summary"
+        android:icon="@drawable/ic_palette" />
+
+    <Preference
+        android:key="pref_sec_filelist"
+        android:title="@string/pref_filelist"
+        android:summary="@string/pref_filelist_summary"
+        android:icon="@drawable/ic_folder" />
+
+    <Preference
+        android:key="pref_sec_compression"
+        android:title="@string/pref_compression"
+        android:summary="@string/pref_compression_summary"
+        android:icon="@drawable/ic_archive" />
+
+    <Preference
+        android:key="pref_sec_root"
+        android:title="@string/pref_root"
+        android:summary="@string/pref_root_summary"
+        android:icon="@drawable/ic_root" />
+
+</PreferenceScreen>

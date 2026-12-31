@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Z Archive IOS</string>
+    <string name="app_text_editor_name">Z Archive IOS Text</string>
+    <string name="app_image_viewer_name">Z Archive IOS Image</string>
+    <string name="settings_title">Settings</string>
+    <string name="about_title">About</string>
+    <string name="select_file_title">Select file</string>
+    <string name="extract_title">Extract archive</string>
+    <string name="install_apk_title">Install APK</string>
+
+    <string name="pref_liquid_title">Liquid Glass &amp; Animation</string>
+    <string name="pref_liquid_summary">Customize glass blur, liquid bar, scroll &amp; click animations</string>
+    <string name="pref_general">General</string>
+    <string name="pref_general_summary">Home folder, confirmations, back button</string>
+    <string name="pref_interface">Interface</string>
+    <string name="pref_interface_summary">Two tabs, theme, accent color, FAB</string>
+    <string name="pref_filelist">File list</string>
+    <string name="pref_filelist_summary">Sort, view mode, hidden files, thumbnails</string>
+    <string name="pref_compression">Compression</string>
+    <string name="pref_compression_summary">Default format, level, character encoding</string>
+    <string name="pref_root">ROOT &amp; Shizuku</string>
+    <string name="pref_root_summary">Privileged access for Android/data &amp; obb</string>
+
+    <string name="lg_cat_presets">Quick Presets</string>
+    <string name="lg_preset">Preset</string>
+    <string name="lg_cat_glass">Liquid Glass Surface</string>
+    <string name="lg_enabled">Enable Liquid Glass</string>
+    <string name="lg_enabled_summary">Frosted translucent glass on toolbar, cards &amp; sheets</string>
+    <string name="lg_blur_radius">Glass Blur Intensity</string>
+    <string name="lg_blur_radius_summary">Real-time backdrop blur (Android 12+)</string>
+    <string name="lg_opacity">Glass Opacity</string>
+    <string name="lg_opacity_summary">Transparency level of glass surfaces (%)</string>
+    <string name="lg_rim_alpha">Specular Rim Brightness</string>
+    <string name="lg_rim_alpha_summary">Directional top-left glass edge highlight (%)</string>
+    <string name="lg_corner_radius">Corner Radius</string>
+    <string name="lg_corner_radius_summary">Roundness of file cards &amp; panels (dp)</string>
+
+    <string name="lg_cat_bar">Liquid Bar</string>
+    <string name="lg_bar_style">Bar style</string>
+    <string name="lg_bar_height">Bar height (dp)</string>
+    <string name="lg_bar_auto_collapse">Dynamic scroll response</string>
+    <string name="lg_bar_auto_collapse_summary">Deepen blur &amp; elevation while scrolling</string>
+    <string name="lg_bar_shimmer">Specular shimmer sweep</string>
+    <string name="lg_bar_shimmer_summary">Subtle moving light reflection on toolbar</string>
+
+    <string name="lg_cat_scroll_anim">Scroll Animations</string>
+    <string name="lg_scroll_anim_style">Item reveal animation</string>
+    <string name="lg_overscroll">Elastic rubber-band overscroll</string>
+    <string name="lg_overscroll_summary">iOS-style bouncy edge stretch</string>
+
+    <string name="lg_cat_click_anim">Click &amp; Transition Animations</string>
+    <string name="lg_click_anim_style">Tap / click feedback</string>
+    <string name="lg_anim_speed">Animation speed (×0.1)</string>
+    <string name="lg_anim_speed_summary">10 = 1.0x normal, 5 = slower, 20 = faster</string>
+    <string name="lg_dialog_anim">Fluid dialog &amp; sheet transitions</string>
+    <string name="lg_dialog_anim_summary">Spring zoom/slide animations on dialogs</string>
+    <string name="lg_haptics">Haptic feedback</string>
+    <string name="lg_haptics_summary">Subtle vibration on tap &amp; long-press</string>
+
+    <string name="menu_search">Search</string>
+    <string name="menu_view_mode">View</string>
+    <string name="menu_multiselect">Multi-select</string>
+    <string name="menu_tool">Tool</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+    <string name="menu_exit">Exit</string>
+    <string name="menu_copy">Copy</string>
+    <string name="menu_cut">Cut</string>
+    <string name="menu_paste">Paste</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_compress">Compress…</string>
+    <string name="menu_extract_here">Extract here</string>
+    <string name="menu_extract_to">Extract to…</string>
+    <string name="menu_test">Test</string>
+    <string name="menu_select_all">Select all</string>
+    <string name="menu_invert_select">Invert</string>
+    <string name="menu_clear_select">Clear</string>
+    <string name="menu_save">Save</string>
+    <string name="menu_word_wrap">Word wrap</string>
+    <string name="menu_line_numbers">Line numbers</string>
+    <string name="menu_charset">Charset</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_info">Information</string>
+</resources>
