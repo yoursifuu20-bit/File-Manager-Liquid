@@ -4,6 +4,7 @@
 
     <PreferenceCategory android:title="@string/lg_cat_presets">
         <ListPreference
+            android:icon="@drawable/ic_sparkle"
             android:key="lgPreset"
             android:title="@string/lg_preset"
             android:summary="%s"
@@ -12,13 +13,44 @@
             android:entryValues="@array/lg_preset_values" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/lg_cat_bg">
+        <Preference
+            android:icon="@drawable/ic_image"
+            android:key="lgPickBackground"
+            android:title="@string/lg_pick_bg"
+            android:summary="@string/lg_pick_bg_summary" />
+        <Preference
+            android:icon="@drawable/ic_delete"
+            android:key="lgClearBackground"
+            android:title="@string/lg_clear_bg"
+            android:summary="@string/lg_clear_bg_summary" />
+        <SeekBarPreference
+            android:icon="@drawable/ic_theme"
+            android:key="lgBgDim"
+            android:title="@string/lg_bg_dim"
+            android:summary="@string/lg_bg_dim_summary"
+            android:max="85"
+            android:defaultValue="40"
+            app:showSeekBarValue="true" />
+        <SeekBarPreference
+            android:icon="@drawable/ic_tune"
+            android:key="lgBgBlur"
+            android:title="@string/lg_bg_blur"
+            android:summary="@string/lg_bg_blur_summary"
+            android:max="32"
+            android:defaultValue="0"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/lg_cat_glass">
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_sparkle"
             android:key="lgEnabled"
             android:title="@string/lg_enabled"
             android:summary="@string/lg_enabled_summary"
             android:defaultValue="true" />
         <SeekBarPreference
+            android:icon="@drawable/ic_tune"
             android:key="lgBlurRadius"
             android:title="@string/lg_blur_radius"
             android:summary="@string/lg_blur_radius_summary"
@@ -26,6 +58,7 @@
             android:defaultValue="18"
             app:showSeekBarValue="true" />
         <SeekBarPreference
+            android:icon="@drawable/ic_visibility"
             android:key="lgOpacity"
             android:title="@string/lg_opacity"
             android:summary="@string/lg_opacity_summary"
@@ -34,6 +67,7 @@
             android:defaultValue="42"
             app:showSeekBarValue="true" />
         <SeekBarPreference
+            android:icon="@drawable/ic_palette"
             android:key="lgRimAlpha"
             android:title="@string/lg_rim_alpha"
             android:summary="@string/lg_rim_alpha_summary"
@@ -41,6 +75,7 @@
             android:defaultValue="40"
             app:showSeekBarValue="true" />
         <SeekBarPreference
+            android:icon="@drawable/ic_tabs"
             android:key="lgCornerRadius"
             android:title="@string/lg_corner_radius"
             android:summary="@string/lg_corner_radius_summary"
@@ -52,6 +87,7 @@
 
     <PreferenceCategory android:title="@string/lg_cat_bar">
         <ListPreference
+            android:icon="@drawable/ic_view_mode"
             android:key="lgBarStyle"
             android:title="@string/lg_bar_style"
             android:summary="%s"
@@ -59,6 +95,7 @@
             android:entries="@array/lg_bar_style_entries"
             android:entryValues="@array/lg_bar_style_values" />
         <SeekBarPreference
+            android:icon="@drawable/ic_sort"
             android:key="lgBarHeight"
             android:title="@string/lg_bar_height"
             android:max="72"
@@ -66,11 +103,13 @@
             android:defaultValue="56"
             app:showSeekBarValue="true" />
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_animation"
             android:key="lgBarAutoCollapse"
             android:title="@string/lg_bar_auto_collapse"
             android:summary="@string/lg_bar_auto_collapse_summary"
             android:defaultValue="true" />
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_sparkle"
             android:key="lgBarShimmer"
             android:title="@string/lg_bar_shimmer"
             android:summary="@string/lg_bar_shimmer_summary"
@@ -79,6 +118,7 @@
 
     <PreferenceCategory android:title="@string/lg_cat_scroll_anim">
         <ListPreference
+            android:icon="@drawable/ic_animation"
             android:key="lgScrollAnimStyle"
             android:title="@string/lg_scroll_anim_style"
             android:summary="%s"
@@ -86,6 +126,7 @@
             android:entries="@array/lg_scroll_anim_entries"
             android:entryValues="@array/lg_scroll_anim_values" />
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_tune"
             android:key="lgOverscroll"
             android:title="@string/lg_overscroll"
             android:summary="@string/lg_overscroll_summary"
@@ -94,6 +135,7 @@
 
     <PreferenceCategory android:title="@string/lg_cat_click_anim">
         <ListPreference
+            android:icon="@drawable/ic_check_box"
             android:key="lgClickAnimStyle"
             android:title="@string/lg_click_anim_style"
             android:summary="%s"
@@ -101,6 +143,7 @@
             android:entries="@array/lg_click_anim_entries"
             android:entryValues="@array/lg_click_anim_values" />
         <SeekBarPreference
+            android:icon="@drawable/ic_tune"
             android:key="lgAnimSpeed"
             android:title="@string/lg_anim_speed"
             android:summary="@string/lg_anim_speed_summary"
@@ -109,11 +152,13 @@
             android:defaultValue="10"
             app:showSeekBarValue="true" />
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_open"
             android:key="lgDialogAnim"
             android:title="@string/lg_dialog_anim"
             android:summary="@string/lg_dialog_anim_summary"
             android:defaultValue="true" />
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_info"
             android:key="lgHaptics"
             android:title="@string/lg_haptics"
             android:summary="@string/lg_haptics_summary"

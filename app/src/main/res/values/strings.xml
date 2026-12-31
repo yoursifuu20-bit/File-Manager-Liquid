@@ -24,6 +24,15 @@
 
     <string name="lg_cat_presets">Quick Presets</string>
     <string name="lg_preset">Preset</string>
+    <string name="lg_cat_bg">Custom Background Photo</string>
+    <string name="lg_pick_bg">Choose background photo</string>
+    <string name="lg_pick_bg_summary">Pick any photo from gallery behind Liquid Glass</string>
+    <string name="lg_clear_bg">Reset background</string>
+    <string name="lg_clear_bg_summary">Remove custom photo and use default theme</string>
+    <string name="lg_bg_dim">Background darkness (%)</string>
+    <string name="lg_bg_dim_summary">Dim photo for crisp readability over glass</string>
+    <string name="lg_bg_blur">Background photo blur</string>
+    <string name="lg_bg_blur_summary">Blur custom photo behind cards (Android 12+)</string>
     <string name="lg_cat_glass">Liquid Glass Surface</string>
     <string name="lg_enabled">Enable Liquid Glass</string>
     <string name="lg_enabled_summary">Frosted translucent glass on toolbar, cards &amp; sheets</string>

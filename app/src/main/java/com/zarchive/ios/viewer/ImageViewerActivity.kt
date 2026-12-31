@@ -31,7 +31,17 @@ class ImageViewerActivity : AppCompatActivity() {
         binding = ActivityImageViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        LiquidGlassHelper.applyLiquidBar(binding.viewerToolbar, LiquidGlassConfig.load(this))
+        val cfg = LiquidGlassConfig.load(this)
+        LiquidGlassHelper.applyLiquidBar(binding.viewerToolbar, cfg)
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val top = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).top
+            (binding.viewerToolbar.layoutParams as? android.view.ViewGroup.MarginLayoutParams)?.let {
+                it.topMargin = top
+                binding.viewerToolbar.layoutParams = it
+            }
+            insets
+        }
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
 
         val path = intent.getStringExtra("path") ?: intent.data?.path
         val file = path?.let { File(it) }

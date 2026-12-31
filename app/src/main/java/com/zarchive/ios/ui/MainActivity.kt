@@ -105,6 +105,12 @@ class MainActivity : AppCompatActivity() {
         )
         binding.rvFiles.adapter = adapter
 
+        LiquidGlassHelper.applySystemBarInsets(
+            activity = this,
+            topTarget = binding.contentColumn,
+            bottomTarget = binding.rvFiles,
+            extraBottomViews = listOf(binding.fabAdd, binding.fabMenu)
+        )
         setupClicks()
         ensureStoragePermission()
         handleIncomingIntent(intent)
@@ -141,6 +147,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvFiles.overScrollMode = if (glassConfig.overscrollBounce) View.OVER_SCROLL_ALWAYS else View.OVER_SCROLL_NEVER
 
         shimmerAnimator?.cancel()
+        LiquidGlassHelper.applyCustomBackground(this, binding.rootContainer, binding.ivCustomBg, binding.viewBgDim, glassConfig)
         shimmerAnimator = LiquidGlassHelper.applyLiquidBar(binding.liquidToolbar, glassConfig)
         LiquidGlassHelper.applyCardGlass(binding.contextBar, glassConfig)
         LiquidGlassHelper.applyCardGlass(binding.fabNewFolder, glassConfig)
@@ -368,21 +375,28 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleItemLongClick(item: FileItem) {
         if (item.isParent || item.isArchiveEntry) return
-        val actions = arrayOf("View / Open", "Compress…", "Copy", "Cut", "Rename", "Delete", "Information", "Share")
-        AlertDialog.Builder(this)
-            .setTitle(item.name)
-            .setItems(actions) { _, which ->
-                when (which) {
-                    0 -> handleItemClick(item)
-                    1 -> showCompressDialog(listOf(item.file))
-                    2 -> { FileClipboard.set(listOf(item.file), FileClipboard.Mode.COPY); updateContextBar() }
-                    3 -> { FileClipboard.set(listOf(item.file), FileClipboard.Mode.CUT); updateContextBar() }
-                    4 -> showRenameDialog(item.file)
-                    5 -> confirmDelete(listOf(item.file))
-                    6 -> showInfoDialog(item.file)
-                    7 -> shareFile(item.file)
-                }
-            }.show()
+        val actions = listOf(
+            com.zarchive.ios.glass.LiquidAction("View / Open", R.drawable.ic_open),
+            com.zarchive.ios.glass.LiquidAction("Compress…", R.drawable.ic_archive),
+            com.zarchive.ios.glass.LiquidAction("Copy", R.drawable.ic_copy),
+            com.zarchive.ios.glass.LiquidAction("Cut", R.drawable.ic_cut),
+            com.zarchive.ios.glass.LiquidAction("Rename", R.drawable.ic_rename),
+            com.zarchive.ios.glass.LiquidAction("Delete", R.drawable.ic_delete, isDestructive = true),
+            com.zarchive.ios.glass.LiquidAction("Information", R.drawable.ic_info),
+            com.zarchive.ios.glass.LiquidAction("Share", R.drawable.ic_share)
+        )
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, item.name, actions) { which ->
+            when (which) {
+                0 -> handleItemClick(item)
+                1 -> showCompressDialog(listOf(item.file))
+                2 -> { FileClipboard.set(listOf(item.file), FileClipboard.Mode.COPY); updateContextBar() }
+                3 -> { FileClipboard.set(listOf(item.file), FileClipboard.Mode.CUT); updateContextBar() }
+                4 -> showRenameDialog(item.file)
+                5 -> confirmDelete(listOf(item.file))
+                6 -> showInfoDialog(item.file)
+                7 -> shareFile(item.file)
+            }
+        }
     }
 
     private fun toggleSelection(item: FileItem) {
@@ -414,64 +428,76 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSelectionActionsMenu(anchor: View) {
-        val pm = PopupMenu(this, anchor)
-        pm.menuInflater.inflate(R.menu.menu_selection, pm.menu)
-        pm.setOnMenuItemClickListener { m ->
+        val actions = listOf(
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_copy), R.drawable.ic_copy),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_cut), R.drawable.ic_cut),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_compress), R.drawable.ic_archive),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_extract_to), R.drawable.ic_open),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_delete), R.drawable.ic_delete, isDestructive = true),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_select_all), R.drawable.ic_check_box),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_invert_select), R.drawable.ic_tune),
+            com.zarchive.ios.glass.LiquidAction(getString(R.string.menu_clear_select), R.drawable.ic_back)
+        )
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, "${selectedPaths.size} selected", actions) { which ->
             val files = selectedPaths.map { File(it) }
-            when (m.itemId) {
-                R.id.sel_copy -> { FileClipboard.set(files, FileClipboard.Mode.COPY); selectedPaths.clear(); multiSelectMode = false }
-                R.id.sel_cut -> { FileClipboard.set(files, FileClipboard.Mode.CUT); selectedPaths.clear(); multiSelectMode = false }
-                R.id.sel_compress -> showCompressDialog(files)
-                R.id.sel_extract -> files.firstOrNull { FileItem(it.name, it.path, it.isDirectory, 0, 0).isArchive }?.let { startExtract(it, currentDir, null) }
-                R.id.sel_delete -> confirmDelete(files)
-                R.id.sel_all -> allLoadedItems.filter { !it.isParent }.forEach { selectedPaths.add(it.path) }
-                R.id.sel_invert -> {
+            when (which) {
+                0 -> { FileClipboard.set(files, FileClipboard.Mode.COPY); selectedPaths.clear(); multiSelectMode = false }
+                1 -> { FileClipboard.set(files, FileClipboard.Mode.CUT); selectedPaths.clear(); multiSelectMode = false }
+                2 -> showCompressDialog(files)
+                3 -> files.firstOrNull { FileItem(it.name, it.path, it.isDirectory, 0, 0).isArchive }?.let { startExtract(it, currentDir, null) }
+                4 -> confirmDelete(files)
+                5 -> allLoadedItems.filter { !it.isParent }.forEach { selectedPaths.add(it.path) }
+                6 -> {
                     val all = allLoadedItems.filter { !it.isParent }.map { it.path }.toSet()
                     val next = all - selectedPaths
                     selectedPaths.clear(); selectedPaths.addAll(next)
                 }
-                R.id.sel_clear -> { selectedPaths.clear(); multiSelectMode = false }
+                7 -> { selectedPaths.clear(); multiSelectMode = false }
             }
             adapter.selectedPaths = selectedPaths
             adapter.notifyDataSetChanged()
             updateContextBar()
-            true
         }
-        pm.show()
     }
 
     private fun showArchiveActionDialog(arc: File) {
-        val options = arrayOf("View contents", "Extract here", "Extract to ./${arc.nameWithoutExtension}/", "Test archive", "Information")
-        AlertDialog.Builder(this)
-            .setTitle(arc.name)
-            .setItems(options) { _, which ->
-                when (which) {
-                    0 -> { browsingArchive = arc; loadCurrentDirectory() }
-                    1 -> startExtract(arc, currentDir, null)
-                    2 -> startExtract(arc, File(currentDir, arc.nameWithoutExtension), null)
-                    3 -> lifecycleScope.launch {
-                        val ok = withContext(Dispatchers.IO) { ArchiveEngine.testArchive(arc) }
-                        Toast.makeText(this@MainActivity, if (ok) "Archive contains no errors" else "Corrupt or password-protected", Toast.LENGTH_LONG).show()
-                    }
-                    4 -> showInfoDialog(arc)
+        val options = listOf(
+            com.zarchive.ios.glass.LiquidAction("View contents", R.drawable.ic_open),
+            com.zarchive.ios.glass.LiquidAction("Extract here", R.drawable.ic_archive),
+            com.zarchive.ios.glass.LiquidAction("Extract to ./${arc.nameWithoutExtension}/", R.drawable.ic_folder),
+            com.zarchive.ios.glass.LiquidAction("Test archive", R.drawable.ic_check_box),
+            com.zarchive.ios.glass.LiquidAction("Information", R.drawable.ic_info)
+        )
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, arc.name, options) { which ->
+            when (which) {
+                0 -> { browsingArchive = arc; loadCurrentDirectory() }
+                1 -> startExtract(arc, currentDir, null)
+                2 -> startExtract(arc, File(currentDir, arc.nameWithoutExtension), null)
+                3 -> lifecycleScope.launch {
+                    val ok = withContext(Dispatchers.IO) { ArchiveEngine.testArchive(arc) }
+                    Toast.makeText(this@MainActivity, if (ok) "Archive contains no errors" else "Corrupt or password-protected", Toast.LENGTH_LONG).show()
                 }
-            }.show()
+                4 -> showInfoDialog(arc)
+            }
+        }
     }
 
     private fun showArchiveEntryActions(arc: File, entry: FileItem) {
-        AlertDialog.Builder(this)
-            .setTitle(entry.name)
-            .setMessage("Extract ${arc.name} to current folder?")
-            .setPositiveButton("Extract all") { _, _ -> startExtract(arc, currentDir, archivePassword) }
-            .setNegativeButton("Cancel", null)
-            .show()
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = entry.name,
+            message = "Extract ${arc.name} to current folder?",
+            positiveText = "Extract all",
+            negativeText = "Cancel",
+            onPositive = { startExtract(arc, currentDir, archivePassword) }
+        )
     }
 
     private fun showCompressDialog(files: List<File>) {
         if (files.isEmpty()) return
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 12)
+            setPadding(0, 8, 0, 8)
         }
         val etName = EditText(this).apply {
             hint = "Archive name"
@@ -483,10 +509,13 @@ class MainActivity : AppCompatActivity() {
         val etPwd = EditText(this).apply { hint = "Password (optional, ZIP AES)" }
         box.addView(etName); box.addView(spFormat); box.addView(etPwd)
 
-        AlertDialog.Builder(this)
-            .setTitle("Create archive")
-            .setView(box)
-            .setPositiveButton("OK") { _, _ ->
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = "Create archive",
+            bodyView = box,
+            positiveText = "OK",
+            negativeText = "Cancel",
+            onPositive = {
                 val fmt = spFormat.selectedItem.toString()
                 val name = etName.text.toString().ifBlank { "archive" }
                 val dest = File(currentDir, "$name.$fmt")
@@ -501,8 +530,7 @@ class MainActivity : AppCompatActivity() {
                         .putExtra(FileOpsService.EXTRA_PASSWORD, pwd)
                 )
             }
-            .setNegativeButton("Cancel", null)
-            .show()
+        )
     }
 
     private fun startExtract(archive: File, destDir: File, password: String?) {
@@ -522,50 +550,57 @@ class MainActivity : AppCompatActivity() {
 
     private fun showCreateDialog(isFolder: Boolean) {
         val et = EditText(this).apply { hint = if (isFolder) "New folder name" else "New file name" }
-        AlertDialog.Builder(this)
-            .setTitle(if (isFolder) "New folder" else "New file")
-            .setView(et)
-            .setPositiveButton("OK") { _, _ ->
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = if (isFolder) "New folder" else "New file",
+            bodyView = et,
+            positiveText = "Create",
+            negativeText = "Cancel",
+            onPositive = {
                 val name = et.text.toString().trim()
-                if (name.isEmpty()) return@setPositiveButton
-                val f = File(currentDir, name)
-                val ok = if (isFolder) f.mkdirs() else f.createNewFile()
-                if (!ok) Toast.makeText(this, "Failed to create $name", Toast.LENGTH_SHORT).show()
-                loadCurrentDirectory()
+                if (name.isNotEmpty()) {
+                    val f = File(currentDir, name)
+                    val ok = if (isFolder) f.mkdirs() else f.createNewFile()
+                    if (!ok) Toast.makeText(this, "Failed to create $name", Toast.LENGTH_SHORT).show()
+                    loadCurrentDirectory()
+                }
             }
-            .setNegativeButton("Cancel", null)
-            .show()
+        )
     }
 
     private fun showRenameDialog(file: File) {
         val et = EditText(this).apply { setText(file.name) }
-        AlertDialog.Builder(this)
-            .setTitle("Rename")
-            .setView(et)
-            .setPositiveButton("OK") { _, _ ->
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = "Rename",
+            bodyView = et,
+            positiveText = "OK",
+            negativeText = "Cancel",
+            onPositive = {
                 val newName = et.text.toString().trim()
                 if (newName.isNotEmpty()) {
                     file.renameTo(File(file.parentFile, newName))
                     loadCurrentDirectory()
                 }
             }
-            .setNegativeButton("Cancel", null)
-            .show()
+        )
     }
 
     private fun confirmDelete(files: List<File>) {
-        AlertDialog.Builder(this)
-            .setTitle("Delete ${files.size} item(s)?")
-            .setMessage(files.joinToString("\n") { it.name })
-            .setPositiveButton("Delete") { _, _ ->
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = "Delete ${files.size} item(s)?",
+            message = files.joinToString("\n") { it.name },
+            positiveText = "Delete",
+            negativeText = "Cancel",
+            onPositive = {
                 files.forEach { it.deleteRecursively() }
                 selectedPaths.clear()
                 multiSelectMode = false
                 loadCurrentDirectory()
                 updateContextBar()
             }
-            .setNegativeButton("Cancel", null)
-            .show()
+        )
     }
 
     private fun showInfoDialog(file: File) {
@@ -583,11 +618,12 @@ class MainActivity : AppCompatActivity() {
                 appendLine("Readable: ${file.canRead()} • Writable: ${file.canWrite()}")
                 if (md5 != "—") appendLine("MD5: $md5")
             }
-            AlertDialog.Builder(this@MainActivity)
-                .setTitle(file.name)
-                .setMessage(msg)
-                .setPositiveButton("OK", null)
-                .show()
+            com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+                context = this@MainActivity,
+                title = file.name,
+                message = msg.trim(),
+                positiveText = "OK"
+            )
         }
     }
 
@@ -596,68 +632,74 @@ class MainActivity : AppCompatActivity() {
             hint = "Filter current folder…"
             setText(searchQuery)
         }
-        AlertDialog.Builder(this)
-            .setTitle("Search")
-            .setView(et)
-            .setPositiveButton("Filter") { _, _ ->
+        com.zarchive.ios.glass.LiquidDialogHelper.showCustom(
+            context = this,
+            title = "Search",
+            bodyView = et,
+            positiveText = "Filter",
+            neutralText = "Clear",
+            onPositive = {
                 searchQuery = et.text.toString()
                 applyFilterAndShow()
-            }
-            .setNeutralButton("Clear") { _, _ ->
+            },
+            onNeutral = {
                 searchQuery = ""
                 applyFilterAndShow()
             }
-            .show()
+        )
     }
 
     private fun showViewSortPopup(anchor: View) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val pm = PopupMenu(this, anchor)
-        pm.menu.add(0, 1, 0, "View: Detailed")
-        pm.menu.add(0, 2, 1, "View: Compact")
-        pm.menu.add(0, 3, 2, "View: Grid")
-        pm.menu.add(1, 4, 3, "Sort: Name")
-        pm.menu.add(1, 5, 4, "Sort: Date")
-        pm.menu.add(1, 6, 5, "Sort: Size")
-        pm.menu.add(1, 7, 6, "Sort: Type")
-        pm.menu.add(2, 8, 7, "Toggle hidden files")
-        pm.setOnMenuItemClickListener { item ->
+        val actions = listOf(
+            com.zarchive.ios.glass.LiquidAction("View: Detailed", R.drawable.ic_view_mode),
+            com.zarchive.ios.glass.LiquidAction("View: Compact", R.drawable.ic_sort),
+            com.zarchive.ios.glass.LiquidAction("View: Grid", R.drawable.ic_tabs),
+            com.zarchive.ios.glass.LiquidAction("Sort: Name", R.drawable.ic_sort),
+            com.zarchive.ios.glass.LiquidAction("Sort: Date", R.drawable.ic_file),
+            com.zarchive.ios.glass.LiquidAction("Sort: Size", R.drawable.ic_info),
+            com.zarchive.ios.glass.LiquidAction("Sort: Type", R.drawable.ic_archive),
+            com.zarchive.ios.glass.LiquidAction("Toggle hidden files", R.drawable.ic_visibility)
+        )
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, "View & Sort", actions) { which ->
             val e = prefs.edit()
-            when (item.itemId) {
-                1 -> e.putString("viewMode", "detail")
-                2 -> e.putString("viewMode", "compact")
-                3 -> e.putString("viewMode", "grid")
-                4 -> e.putString("sortType", "name")
-                5 -> e.putString("sortType", "date")
-                6 -> e.putString("sortType", "size")
-                7 -> e.putString("sortType", "type")
-                8 -> e.putBoolean("showHidden", !prefs.getBoolean("showHidden", false))
+            when (which) {
+                0 -> e.putString("viewMode", "detail")
+                1 -> e.putString("viewMode", "compact")
+                2 -> e.putString("viewMode", "grid")
+                3 -> e.putString("sortType", "name")
+                4 -> e.putString("sortType", "date")
+                5 -> e.putString("sortType", "size")
+                6 -> e.putString("sortType", "type")
+                7 -> e.putBoolean("showHidden", !prefs.getBoolean("showHidden", false))
             }
             e.apply()
             applyLiquidGlass()
             loadCurrentDirectory()
-            true
         }
-        pm.show()
     }
 
     private fun showOverflowPopup(anchor: View) {
-        val pm = PopupMenu(this, anchor)
-        pm.menuInflater.inflate(R.menu.menu_main, pm.menu)
-        pm.menu.findItem(R.id.action_paste)?.isVisible = FileClipboard.hasItems
-        pm.setOnMenuItemClickListener { m ->
-            when (m.itemId) {
-                R.id.action_search -> showSearchDialog()
-                R.id.action_view -> showViewSortPopup(anchor)
-                R.id.action_multiselect -> { multiSelectMode = true; updateContextBar() }
-                R.id.action_settings -> startActivity(Intent(this, SettingsActivity::class.java))
-                R.id.action_favorite -> saveFavorite(currentDir)
-                R.id.action_about -> startActivity(Intent(this, AboutActivity::class.java))
-                R.id.action_exit -> finishAffinity()
+        val actions = mutableListOf(
+            com.zarchive.ios.glass.LiquidAction("Search", R.drawable.ic_search),
+            com.zarchive.ios.glass.LiquidAction("View & Sort", R.drawable.ic_view_mode),
+            com.zarchive.ios.glass.LiquidAction("Multi-select", R.drawable.ic_multiselect),
+            com.zarchive.ios.glass.LiquidAction("Add to favorites", R.drawable.ic_sparkle),
+            com.zarchive.ios.glass.LiquidAction("Settings", R.drawable.ic_settings),
+            com.zarchive.ios.glass.LiquidAction("About", R.drawable.ic_info),
+            com.zarchive.ios.glass.LiquidAction("Exit", R.drawable.ic_back, isDestructive = true)
+        )
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, getString(R.string.app_name), actions) { which ->
+            when (which) {
+                0 -> showSearchDialog()
+                1 -> showViewSortPopup(anchor)
+                2 -> { multiSelectMode = true; updateContextBar() }
+                3 -> saveFavorite(currentDir)
+                4 -> startActivity(Intent(this, SettingsActivity::class.java))
+                5 -> startActivity(Intent(this, AboutActivity::class.java))
+                6 -> finishAffinity()
             }
-            true
         }
-        pm.show()
     }
 
     private fun showNavigationPopup() {
@@ -673,13 +715,14 @@ class MainActivity : AppCompatActivity() {
             "Root (/)" to File("/")
         )
         favs.forEach { entries.add("★ ${File(it).name}" to File(it)) }
-        AlertDialog.Builder(this)
-            .setTitle("Navigate")
-            .setItems(entries.map { it.first }.toTypedArray()) { _, i ->
-                browsingArchive = null
-                currentDir = entries[i].second
-                loadCurrentDirectory()
-            }.show()
+        val actions = entries.map { (name, _) ->
+            com.zarchive.ios.glass.LiquidAction(name, if (name.startsWith("★")) R.drawable.ic_sparkle else R.drawable.ic_folder)
+        }
+        com.zarchive.ios.glass.LiquidDialogHelper.showActionList(this, "Navigate", actions) { i ->
+            browsingArchive = null
+            currentDir = entries[i].second
+            loadCurrentDirectory()
+        }
     }
 
     private fun saveFavorite(dir: File) {

@@ -22,7 +22,11 @@ data class LiquidGlassConfig(
     val animSpeedFactor: Float,
     val dialogAnim: Boolean,
     val haptics: Boolean,
-    val accentColor: Int
+    val accentColor: Int,
+    val themeMode: String,
+    val customBgPath: String,
+    val bgDimPercent: Int,
+    val bgBlurRadius: Int
 ) {
     val speedMultiplier: Float
         get() = (1.0f / animSpeedFactor.coerceIn(0.5f, 2.0f))
@@ -55,7 +59,11 @@ data class LiquidGlassConfig(
                 animSpeedFactor = prefs.getInt("lgAnimSpeed", 10) / 10f,
                 dialogAnim = prefs.getBoolean("lgDialogAnim", true),
                 haptics = prefs.getBoolean("lgHaptics", true),
-                accentColor = accent
+                accentColor = accent,
+                themeMode = prefs.getString("themeMode", "dark") ?: "dark",
+                customBgPath = prefs.getString("lgCustomBgPath", "") ?: "",
+                bgDimPercent = prefs.getInt("lgBgDim", 40),
+                bgBlurRadius = prefs.getInt("lgBgBlur", 0)
             )
         }
 
@@ -104,7 +112,7 @@ data class LiquidGlassConfig(
                         .putInt("lgAnimSpeed", 20)
                         .putBoolean("lgOverscroll", false)
                 }
-                else -> { // ios_liquid
+                else -> {
                     e.putBoolean("lgEnabled", true)
                         .putInt("lgBlurRadius", 18)
                         .putInt("lgOpacity", 42)

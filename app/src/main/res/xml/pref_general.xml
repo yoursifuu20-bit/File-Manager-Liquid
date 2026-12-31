@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <EditTextPreference
+        android:icon="@drawable/ic_folder"
         android:key="homePath"
         android:title="Home folder"
         android:summary="%s"
         android:defaultValue="/storage/emulated/0" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_info"
         android:key="confirmCancel"
         android:title="Abort confirmation"
         android:summary="Ask before canceling a running file operation"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_copy"
         android:key="confirmOverwrite"
         android:title="Overwrite confirmation"
         android:summary="Ask before overwriting existing files"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_delete"
         android:key="removeAfterCompress"
         android:title="Delete after compression"
         android:summary="Offer to delete source files after compressing"
         android:defaultValue="false" />
     <ListPreference
+        android:icon="@drawable/ic_back"
         android:key="backAction"
         android:title="Back button action"
         android:summary="%s"

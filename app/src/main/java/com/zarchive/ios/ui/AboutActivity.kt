@@ -11,6 +11,9 @@ class AboutActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val binding = ActivityAboutBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        LiquidGlassHelper.applyCardGlass(binding.aboutCard, LiquidGlassConfig.load(this))
+        val cfg = LiquidGlassConfig.load(this)
+        LiquidGlassHelper.applySystemBarInsets(this, binding.aboutScroll, binding.aboutScroll)
+        LiquidGlassHelper.applyCustomBackground(this, binding.aboutRoot, binding.ivCustomBg, binding.viewBgDim, cfg)
+        LiquidGlassHelper.applyCardGlass(binding.aboutCard, cfg)
     }
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <ListPreference
+        android:icon="@drawable/ic_archive"
         android:key="defaultZipLevel"
         android:title="ZIP compression level"
         android:summary="%s"
@@ -8,6 +9,7 @@
         android:entries="@array/level_entries"
         android:entryValues="@array/level_values" />
     <ListPreference
+        android:icon="@drawable/ic_folder"
         android:key="defaultArchiveFormat"
         android:title="Default archive format"
         android:summary="%s"
@@ -15,6 +17,7 @@
         android:entries="@array/archive_format_entries"
         android:entryValues="@array/archive_format_values" />
     <ListPreference
+        android:icon="@drawable/ic_file"
         android:key="defaultCharset"
         android:title="Default character encoding"
         android:summary="%s"

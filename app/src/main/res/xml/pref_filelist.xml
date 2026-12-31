@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <ListPreference
+        android:icon="@drawable/ic_sort"
         android:key="sortType"
         android:title="Sort files by"
         android:summary="%s"
@@ -8,10 +9,12 @@
         android:entries="@array/sort_entries"
         android:entryValues="@array/sort_values" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_sort"
         android:key="sortDesc"
         android:title="Sort descending"
         android:defaultValue="false" />
     <ListPreference
+        android:icon="@drawable/ic_view_mode"
         android:key="viewMode"
         android:title="View mode"
         android:summary="%s"
@@ -19,23 +22,28 @@
         android:entries="@array/view_mode_entries"
         android:entryValues="@array/view_mode_values" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_visibility"
         android:key="showHidden"
         android:title="Show hidden files"
         android:summary="Show files and folders starting with '.'"
         android:defaultValue="false" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_up_dir"
         android:key="showUpItem"
         android:title="Show '..' item"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_info"
         android:key="showSize"
         android:title="Show file size"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_file"
         android:key="showDate"
         android:title="Show modification date"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_image"
         android:key="showThumbnails"
         android:title="Show thumbnails"
         android:defaultValue="true" />

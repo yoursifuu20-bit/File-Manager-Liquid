@@ -4,6 +4,7 @@
         <item name="colorPrimary">@color/z_accent</item>
         <item name="colorPrimaryDark">@color/z_accent_dark</item>
         <item name="colorSecondary">@color/ios_blue</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowBackground">@drawable/bg_glass_canvas</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

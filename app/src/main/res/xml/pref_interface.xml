@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_tabs"
         android:key="twoTabs"
         android:title="Two tabs"
         android:summary="Show dual-panel file manager"
         android:defaultValue="false" />
     <ListPreference
+        android:icon="@drawable/ic_theme"
         android:key="themeMode"
         android:title="Theme"
         android:summary="%s"
@@ -13,6 +15,7 @@
         android:entries="@array/theme_entries"
         android:entryValues="@array/theme_values" />
     <ListPreference
+        android:icon="@drawable/ic_palette"
         android:key="accentColor"
         android:title="Accent color"
         android:summary="%s"
@@ -20,11 +23,13 @@
         android:entries="@array/accent_entries"
         android:entryValues="@array/accent_values" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_fab_circle"
         android:key="showFab"
         android:title="Floating action button"
         android:summary="Show circular + button in bottom right"
         android:defaultValue="true" />
     <SwitchPreferenceCompat
+        android:icon="@drawable/ic_visibility"
         android:key="transparentFab"
         android:title="Semi-transparent FAB"
         android:defaultValue="false" />

@@ -32,6 +32,7 @@ class TextEditorActivity : AppCompatActivity() {
         binding = ActivityTextEditorBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        LiquidGlassHelper.applySystemBarInsets(this, binding.editorRoot, binding.etCode)
         LiquidGlassHelper.applyLiquidBar(binding.editorToolbar, LiquidGlassConfig.load(this))
 
         val path = intent.getStringExtra("path") ?: intent.data?.path
